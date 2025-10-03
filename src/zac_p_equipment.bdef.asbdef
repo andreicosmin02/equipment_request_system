@@ -1,0 +1,30 @@
+projection implementation in class ZBP_C_AC_EQUIPMENT unique;
+strict ( 2 );
+//extensible;
+use draft;
+//use side effects;
+define behavior for ZAC_P_EQUIPMENT alias ZacPEquipment
+//extensible
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+
+  use association _Inventory { create; with draft; }
+}
+
+define behavior for ZAC_P_INVENTORY alias Inventory
+use etag
+{
+	use update;
+	use delete;
+	
+	use association _Equipment{with draft;}
+}

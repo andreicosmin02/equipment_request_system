@@ -1,0 +1,85 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: {
+  typeName: 'Equipment',
+  typeNamePlural: 'Equipment',
+  description: { type: #STANDARD, value: 'EquipmentId' },
+  title: { type: #STANDARD, value: 'EquipmentName' }
+}
+annotate view ZAC_P_EQUIPMENT with
+{
+  /* Enhanced Facets: identification + equipment details + inventory collection + audit info */
+  @UI.facet: [
+    { id: 'idIdentification',    type: #IDENTIFICATION_REFERENCE, label: 'General Information',    position: 10 },
+    { id: 'idEquipmentDetails',  type: #FIELDGROUP_REFERENCE,     label: 'Equipment Details',     position: 20, targetQualifier: 'EquipmentDetails' },
+    { id: 'idPricingInfo',       type: #FIELDGROUP_REFERENCE,     label: 'Pricing Information',   position: 30, targetQualifier: 'PricingInfo' },
+    { id: 'idInventory',         type: #LINEITEM_REFERENCE,       label: 'Inventory',             position: 40, targetElement: '_Inventory' },
+    { id: 'idAuditInfo',         type: #FIELDGROUP_REFERENCE,     label: 'Audit Information',     position: 50, targetQualifier: 'AuditInfo' }
+  ]
+
+  /* Identification fields */
+  @EndUserText.label: 'Equipment ID'
+  @UI.lineItem:       [ { position: 10, importance: #HIGH, label: 'Equipment ID' } ]
+  @UI.identification: [ { position: 10, label: 'Equipment ID' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  EquipmentId;
+
+  @EndUserText.label: 'Equipment Name'
+  @UI.lineItem:       [ { position: 20, importance: #HIGH, label: 'Name' } ]
+  @UI.identification: [ { position: 20, label: 'Equipment Name' } ]
+  @UI.selectionField: [ { position: 20 } ]
+  EquipmentName;
+
+  @EndUserText.label: 'Active Status'
+  @UI.lineItem:       [ { position: 60, importance: #LOW, label: 'Active' } ]
+  @UI.identification: [ { position: 30, label: 'Active Status' } ]
+  @UI.selectionField: [ { position: 60 } ]
+  IsActive;
+
+  /* Equipment Details Field Group */
+  @EndUserText.label: 'Category'
+  @UI.lineItem:       [ { position: 30, importance: #HIGH, label: 'Category' } ]
+  @UI.fieldGroup:     [ { qualifier: 'EquipmentDetails', position: 10, label: 'Equipment Category' } ]
+  @UI.selectionField: [ { position: 30 } ]
+  Category;
+
+  @EndUserText.label: 'Description'
+  @UI.lineItem:       [ { position: 40, importance: #MEDIUM, label: 'Description' } ]
+  @UI.fieldGroup:     [ { qualifier: 'EquipmentDetails', position: 20, label: 'Equipment Description' } ]
+  Description;
+
+  /* Pricing Information Field Group */
+  @EndUserText.label: 'Unit Price'
+  @UI.lineItem:       [ { position: 50, importance: #MEDIUM, label: 'Unit Price' } ]
+  @UI.fieldGroup:     [ { qualifier: 'PricingInfo', position: 10, label: 'Unit Price' } ]
+  UnitPrice;
+
+//  @EndUserText.label: 'Currency'
+//  @UI.lineItem:       [ { position: 55, importance: #MEDIUM, label: 'Currency' } ]
+//  @UI.fieldGroup:     [ { qualifier: 'PricingInfo', position: 20, label: 'Currency Code' } ]
+//  CurrencyCode;
+
+  /* Audit Information Field Group */
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 10, label: 'Created By' } ]
+  CreatedBy;
+
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 20, label: 'Created At' } ]
+  CreatedAt;
+
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 30, label: 'Last Changed By' } ]
+  LocalLastChangedBy;
+
+  @EndUserText.label: 'Last Changed At'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 40, label: 'Last Changed At' } ]
+  LocalLastChangedAt;
+
+  /* Hide system field */
+  @UI.hidden: true
+  LastChangedAt;
+
+  /* Inventory collection facet (child table) */
+  @EndUserText.label: 'Inventory'
+  _Inventory;
+}

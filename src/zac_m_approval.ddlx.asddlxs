@@ -1,0 +1,67 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: {
+  typeName: 'Approval',
+  typeNamePlural: 'Approvals',
+  description: { type: #STANDARD, value: 'ApprovalID' }
+}
+
+annotate view ZAC_P_APPROVAL with
+{
+  @UI.facet: [
+    { id: 'idIdentification', type: #IDENTIFICATION_REFERENCE, label: 'General Information', position: 10 },
+    { id: 'idApprovalDetails', type: #FIELDGROUP_REFERENCE, targetQualifier: 'ApprovalDetails', label: 'Approval Details', position: 20 },
+    { id: 'idAuditInfo', type: #FIELDGROUP_REFERENCE, targetQualifier: 'AuditInfo', label: 'Audit Information', position: 30 }
+  ]
+  
+  @EndUserText.label: 'Approval ID'
+  @UI.lineItem: [ { position: 10, importance: #HIGH, label: 'Approval ID' } ]
+  @UI.identification: [ { position: 10, label: 'Approval ID' } ]
+  ApprovalID;
+
+  @EndUserText.label: 'Request ID'
+  @UI.lineItem: [ { position: 15, importance: #HIGH, label: 'Request ID' } ]
+  @UI.identification: [ { position: 20, label: 'Request ID' } ]
+  RequestID;
+
+  @EndUserText.label: 'Approver'
+  @UI.lineItem: [ { position: 20, importance: #HIGH, label: 'Approver' } ]
+  @UI.fieldGroup: [ { qualifier: 'ApprovalDetails', position: 10, label: 'Approver' } ]
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'ZAC_C_EMPLOYEE',
+        element: 'EmployeeId' 
+      }
+    }
+  ]
+  ApproverID;
+
+  @EndUserText.label: 'Approval Status'
+  @UI.lineItem: [ { position: 30, importance: #MEDIUM, label: 'Status' } ]
+  @UI.fieldGroup: [ { qualifier: 'ApprovalDetails', position: 20, label: 'Status' } ]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'ZI_VH_STATUS', element: 'RequestStatus' } }]
+  ApprovalStatus;
+
+  @EndUserText.label: 'Approval Date'
+  @UI.lineItem: [ { position: 40, importance: #MEDIUM, label: 'Approval Date' } ]
+  @UI.fieldGroup: [ { qualifier: 'ApprovalDetails', position: 30, label: 'Approval Date' } ]
+  ApprovalDate;
+
+  @EndUserText.label: 'Comments'
+  @UI.lineItem: [ { position: 50, importance: #LOW, label: 'Comments' } ]
+  @UI.fieldGroup: [ { qualifier: 'ApprovalDetails', position: 40, label: 'Comments' } ]
+  ApprovalComments;
+
+  @EndUserText.label: 'Created By'
+  @UI.lineItem: [ { position: 60, importance: #LOW, label: 'Created By' } ]
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 10, label: 'Created By' } ]
+  CreatedBy;
+
+  @EndUserText.label: 'Created At'
+  @UI.lineItem: [ { position: 70, importance: #LOW, label: 'Created At' } ]
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 20, label: 'Created At' } ]
+  CreatedAt;
+
+  @UI.hidden: true
+  _Request;
+}

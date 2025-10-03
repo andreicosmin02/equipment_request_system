@@ -1,0 +1,100 @@
+managed implementation in class ZBP_R_AC_EQUIPMENT unique;
+strict(2);
+with draft;
+//extensible;
+define behavior for ZAC_C_EQUIPMENT alias Equipment
+persistent table zac_t_equipment
+//extensible
+draft table ZAC_T_EQP_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+//early numbering
+authorization master ( global )
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zac_t_equipment corresponding
+  {
+    EquipmentId = equipment_id;
+    EquipmentName = equipment_name;
+    Description = description;
+    Category = category;
+    UnitPrice = unit_price;
+    CurrencyCode = currency_code;
+    IsActive = is_active;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+
+  create;
+  update;
+  delete;
+
+  field ( readonly )
+    CreatedBy,
+    CreatedAt,
+    LastChangedAt;
+
+  field ( numbering : managed , readonly) EquipmentId;
+
+  // Composition relationship - Inventory records for this equipment
+  association _Inventory { create; with draft; }
+
+  // Determinations and validations
+  determination setDefaults on modify { create; }
+  validation validateEquipment on save { create; update; }
+}
+
+
+define behavior for ZAC_C_INVENTORY alias Inventory
+persistent table zac_t_inventory
+//extensible
+draft table ZAC_T_INV_D
+etag master LocalLastChangedAt
+lock dependent by _Equipment
+authorization dependent by _Equipment
+{
+  mapping for zac_t_inventory corresponding
+  {
+    InventoryId = inventory_id;
+    EquipmentId = equipment_id;
+    CurrentStock = current_stock;
+    ReservedStock = reserved_stock;
+    MinimumThreshold = minimum_threshold;
+    Location = location;
+    LastUpdated = last_updated;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+
+  // For child entities in composition, only update is allowed directly
+  // Create/Delete happen through parent association
+  update;
+  delete;
+
+  field ( readonly )
+    EquipmentId,
+    CreatedBy,
+    CreatedAt,
+    LastChangedAt;
+
+  field ( numbering : managed , readonly) InventoryId;
+
+  // Associations
+  association _Equipment {with draft;}
+
+  // Determinations
+  determination setInventoryDefaults on modify { create; }
+  validation validateInventory on save { create; update; }
+  validation validateUniqueInventory on save { create; update; delete; }
+}

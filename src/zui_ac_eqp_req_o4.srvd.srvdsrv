@@ -1,0 +1,8 @@
+@EndUserText.label: 'Equipment Request Service Definition'
+define service ZUI_AC_EQP_REQ_O4 {
+  expose ZAC_P_REQUEST   as Request;
+  expose ZAC_P_EQUIPMENT as Equipment;
+  expose ZAC_P_EMPLOYEE  as Employee;
+  expose ZAC_P_APPROVAL  as Approval;
+  expose ZAC_P_INVENTORY as Inventory;
+}

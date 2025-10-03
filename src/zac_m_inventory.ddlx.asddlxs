@@ -1,0 +1,87 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: {
+  typeName: 'Inventory',
+  typeNamePlural: 'Inventory',
+  description: { type: #STANDARD, value: 'InventoryID' }
+}
+
+annotate view ZAC_P_INVENTORY with
+{
+  @UI.facet: [
+    { id: 'idIdentification',    type: #IDENTIFICATION_REFERENCE, label: 'General Information',    position: 10 },
+    { id: 'idStockDetails',      type: #FIELDGROUP_REFERENCE,     targetQualifier: 'StockDetails',      label: 'Stock Details',         position: 20 },
+    { id: 'idLocationInfo',      type: #FIELDGROUP_REFERENCE,     targetQualifier: 'LocationInfo',      label: 'Location Information',  position: 30 },
+    { id: 'idAuditInfo',         type: #FIELDGROUP_REFERENCE,     targetQualifier: 'AuditInfo',         label: 'Audit Information',     position: 40 }
+  ]
+
+  /* Identification fields */
+  @EndUserText.label: 'Inventory ID'
+  @UI.lineItem: [ { position: 10, importance: #HIGH, label: 'Inventory ID' } ]
+  @UI.identification: [ { position: 10, label: 'Inventory ID' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  InventoryID;
+
+  @EndUserText.label: 'Equipment ID'
+  @UI.lineItem: [ { position: 15, importance: #HIGH, label: 'Equipment ID' } ]
+  @UI.identification: [ { position: 20, label: 'Equipment ID' } ]
+  @UI.selectionField: [ { position: 20 } ]
+  EquipmentID;
+
+  /* Stock Details Field Group */
+  @EndUserText.label: 'Current Stock'
+  @UI.lineItem: [ { position: 20, importance: #HIGH, label: 'Current Stock' } ]
+  @UI.fieldGroup: [ { qualifier: 'StockDetails', position: 10, label: 'Current Stock' } ]
+  CurrentStock;
+
+  @EndUserText.label: 'Reserved Stock'
+  @UI.lineItem: [ { position: 30, importance: #MEDIUM, label: 'Reserved Stock' } ]
+  @UI.fieldGroup: [ { qualifier: 'StockDetails', position: 20, label: 'Reserved Stock' } ]
+  ReservedStock;
+
+  @EndUserText.label: 'Available Stock'
+  @UI.fieldGroup: [ { qualifier: 'StockDetails', position: 30, label: 'Available Stock' } ]
+  availablestock;
+
+  @EndUserText.label: 'Minimum Threshold'
+  @UI.lineItem: [ { position: 40, importance: #MEDIUM, label: 'Minimum Threshold' } ]
+  @UI.fieldGroup: [ { qualifier: 'StockDetails', position: 40, label: 'Minimum Threshold' } ]
+  MinimumThreshold;
+
+  /* Location Information Field Group */
+  @EndUserText.label: 'Location'
+  @UI.lineItem: [ { position: 50, importance: #MEDIUM, label: 'Location' } ]
+  @UI.fieldGroup: [ { qualifier: 'LocationInfo', position: 10, label: 'Storage Location' } ]
+  @UI.selectionField: [ { position: 50 } ]
+  Location;
+
+  @EndUserText.label: 'Last Updated'
+  @UI.lineItem: [ { position: 60, importance: #LOW, label: 'Last Updated' } ]
+  @UI.fieldGroup: [ { qualifier: 'LocationInfo', position: 20, label: 'Last Stock Update' } ]
+  LastUpdated;
+
+  /* Audit Information Field Group */
+  @EndUserText.label: 'Created By'
+  @UI.lineItem: [ { position: 70, importance: #LOW, label: 'Created By' } ]
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 10, label: 'Created By' } ]
+  CreatedBy;
+
+  @EndUserText.label: 'Created At'
+  @UI.lineItem: [ { position: 80, importance: #LOW, label: 'Created At' } ]
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 20, label: 'Created At' } ]
+  CreatedAt;
+
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 30, label: 'Last Changed By' } ]
+  LocalLastChangedBy;
+
+  @EndUserText.label: 'Last Changed At'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 40, label: 'Last Changed At' } ]
+  LocalLastChangedAt;
+
+  /* Hide system fields and associations */
+  @UI.hidden: true
+  LastChangedAt;
+
+  @UI.hidden: true
+  _Equipment;
+}

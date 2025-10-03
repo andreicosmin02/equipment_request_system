@@ -1,0 +1,108 @@
+managed implementation in class ZBP_R_AC_REQUEST unique;
+strict(2);
+with draft;
+//extensible;
+define behavior for ZAC_C_REQUEST alias Request
+persistent table zac_t_request
+//extensible
+draft table ZAC_T_REQUEST_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+//early numbering
+authorization master ( global )
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zac_t_request corresponding
+  {
+    RequestID = request_id;
+    EmployeeID = employee_id;
+    EquipmentID = equipment_id;
+    QuantityRequested = quantity_requested;
+    BusinessJustification = business_justification;
+    UrgencyLevel = urgency_level;
+    PreferredDate = preferred_date;
+    RequestStatus = request_status;
+    RequestDate = request_date;
+    RejectionReason = rejection_reason;
+    DeliveryNotes = delivery_notes;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+
+  create;
+  update;
+  delete;
+
+  field ( readonly )
+    CreatedBy,
+    CreatedAt,
+    LastChangedAt;
+
+
+  field ( numbering : managed , readonly) RequestId;
+
+  // Composition relationship - Approvals are part of Request
+  association _Approvals { create; with draft; }
+
+  // Associations to related data
+  association _Employee;
+  association _Equipment;
+
+  // Determinations and validations
+  determination setDefaults on modify { create; }
+  validation validateRequest on save { create; update; }
+}
+
+
+define behavior for ZAC_C_APPROVAL alias Approval
+persistent table zac_t_approval
+draft table zac_t_approval_d
+etag master LocalLastChangedAt
+lock dependent by _Request
+authorization dependent by _Request
+{
+  mapping for zac_t_approval corresponding
+  {
+    ApprovalID = approval_id;
+    RequestID = request_id;
+    ApproverID = approver_id;
+    ApprovalStatus = approval_status;
+    ApprovalDate = approval_date;
+    ApprovalComments = approval_comments;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+
+  update;
+  delete;
+
+  field ( readonly )
+    RequestId,
+    CreatedBy,
+    CreatedAt,
+    LastChangedAt;
+
+  field ( numbering : managed , readonly) ApprovalId;
+
+  // Associations
+  association _Request { with draft; }
+  association _Approver;
+
+  // Determinations and validations
+  determination setApprovalDefaults on modify { create; }
+  determination processApprovalInventory on save { create; update; }
+  validation validateApproval on save { create; update; }
+  validation validateUniqueApproval on save { create; update; delete; }
+
+}

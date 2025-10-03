@@ -1,0 +1,48 @@
+managed implementation in class zbp_r_ac_employee unique;
+strict ( 2 );
+with draft;
+//extensible;
+define behavior for ZAC_C_EMPLOYEE alias Employee
+persistent table zac_t_employee
+//extensible
+draft table ZAC_T_EMPLOYEE_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+//early numbering // <--- ADD THIS LINE
+authorization master ( global )
+{
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zac_t_employee corresponding
+  {
+    EmployeeId = employee_id;        // Fixed: was EmployeeID
+    FirstName = first_name;
+    LastName = last_name;
+    Email = email;
+    Department = department;
+    EmployeeRole = employee_role;
+    IsActive = is_active;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+
+  create;
+  update;
+  delete;
+
+  field ( readonly )
+    CreatedBy,
+    CreatedAt,
+    LastChangedAt;
+
+  field ( numbering : managed , readonly) EmployeeId;
+
+  determination setDefaults on modify { create; }
+}

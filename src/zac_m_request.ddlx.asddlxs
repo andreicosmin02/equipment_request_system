@@ -1,0 +1,145 @@
+ @Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Request',
+    typeNamePlural: 'Requests',
+    description: { type: #STANDARD, value: 'RequestID' },
+    title: { type: #STANDARD, value: 'RequestID' }
+  }
+}
+annotate view ZAC_P_REQUEST with
+{
+  /* Enhanced Facets: identification + request details + business info + approvals + audit info */
+  @UI.facet: [
+    { id: 'idIdentification',    type: #IDENTIFICATION_REFERENCE, label: 'General Information',    position: 10 },
+    { id: 'idRequestDetails',    type: #FIELDGROUP_REFERENCE,     label: 'Request Details',       position: 20, targetQualifier: 'RequestDetails' },
+    { id: 'idBusinessInfo',      type: #FIELDGROUP_REFERENCE,     label: 'Business Information',  position: 30, targetQualifier: 'BusinessInfo' },
+    { id: 'idDeliveryInfo',      type: #FIELDGROUP_REFERENCE,     label: 'Delivery Information',  position: 40, targetQualifier: 'DeliveryInfo' },
+    { id: 'idApprovals',         type: #LINEITEM_REFERENCE,       label: 'Approvals',             position: 50, targetElement: '_Approvals' },
+    { id: 'idAuditInfo',         type: #FIELDGROUP_REFERENCE,     label: 'Audit Information',     position: 60, targetQualifier: 'AuditInfo' }
+  ]
+
+  /* Identification fields */
+  @EndUserText.label: 'Request ID'
+  @UI: {
+        lineItem:       [ { position: 10, importance: #HIGH, label: 'Request ID' } ],
+        identification: [ { position: 10, label: 'Request ID' } ],
+        selectionField: [ { position: 10 } ]
+  }
+  RequestID;
+
+  @EndUserText.label: 'Employee'
+  @UI: {
+        lineItem:       [ { position: 20, importance: #HIGH, label: 'Employee' } ],
+        identification: [ { position: 20, label: 'Requesting Employee' } ],
+        selectionField: [ { position: 20 } ]
+  }
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'ZAC_C_EMPLOYEE',
+        element: 'EmployeeId' 
+      }
+    }
+  ]
+  EmployeeID;
+
+  @EndUserText.label: 'Equipment'
+  @UI: {
+        lineItem:       [ { position: 30, importance: #HIGH, label: 'Equipment' } ],
+        identification: [ { position: 30, label: 'Requested Equipment' } ],
+        selectionField: [ { position: 30 } ]
+  }
+  @Consumption.valueHelpDefinition: [
+    {
+      entity: {
+        name: 'ZAC_P_EQUIPMENT',  // Your Equipment CDS view
+        element: 'EquipmentId'
+      }
+    }
+  ]
+  EquipmentID;
+
+  @EndUserText.label: 'Status'
+  @UI: {
+        lineItem:       [ { position: 50, importance: #MEDIUM, label: 'Status' } ],
+        identification: [ { position: 40, label: 'Request Status' } ],
+        selectionField: [ { position: 50 } ]
+  }
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'ZI_VH_STATUS', element: 'RequestStatus' } }]
+  RequestStatus;
+
+  /* Request Details Field Group */
+  @EndUserText.label: 'Quantity Requested'
+  @UI: {
+        lineItem:       [ { position: 40, importance: #HIGH, label: 'Quantity' } ],
+        fieldGroup:     [ { qualifier: 'RequestDetails', position: 10, label: 'Quantity Requested' } ]
+  }
+  QuantityRequested;
+
+  @EndUserText.label: 'Urgency Level'
+  @UI: {
+        lineItem:       [ { position: 60, importance: #MEDIUM, label: 'Urgency', criticality: 'UrgencyLevelCriticality' } ],
+        fieldGroup:     [ { qualifier: 'RequestDetails', position: 20, label: 'Urgency Level' } ],
+        selectionField: [ { position: 60 } ]
+  }
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'ZI_VH_URGENCY', element: 'UrgencyLevel' } }]
+  UrgencyLevel;
+
+  @EndUserText.label: 'Request Date'
+  @UI: {
+        lineItem:       [ { position: 70, importance: #MEDIUM, label: 'Request Date' } ],
+        fieldGroup:     [ { qualifier: 'RequestDetails', position: 30, label: 'Request Date' } ]
+  }
+  RequestDate;
+
+  @EndUserText.label: 'Preferred Date'
+  @UI.fieldGroup: [ { qualifier: 'RequestDetails', position: 40, label: 'Preferred Delivery Date' } ]
+  PreferredDate;
+
+  /* Business Information Field Group */
+  @EndUserText.label: 'Business Justification'
+  @UI.fieldGroup: [ { qualifier: 'BusinessInfo', position: 10, label: 'Business Justification' } ]
+  BusinessJustification;
+
+  @EndUserText.label: 'Rejection Reason'
+  @UI.fieldGroup: [ { qualifier: 'BusinessInfo', position: 20, label: 'Rejection Reason' } ]
+  RejectionReason;
+
+  /* Delivery Information Field Group */
+  @EndUserText.label: 'Delivery Notes'
+  @UI.fieldGroup: [ { qualifier: 'DeliveryInfo', position: 10, label: 'Delivery Notes' } ]
+  DeliveryNotes;
+
+  /* Audit Information Field Group */
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 10, label: 'Created By' } ]
+  CreatedBy;
+
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 20, label: 'Created At' } ]
+  CreatedAt;
+
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 30, label: 'Last Changed By' } ]
+  LocalLastChangedBy;
+
+  @EndUserText.label: 'Last Changed At'
+  @UI.fieldGroup: [ { qualifier: 'AuditInfo', position: 40, label: 'Last Changed At' } ]
+  LocalLastChangedAt;
+
+  /* Hide system field */
+  @UI.hidden: true
+  LastChangedAt;
+
+  /* Associations for navigation */
+  @EndUserText.label: 'Employee Details'
+  _Employee;
+
+  @EndUserText.label: 'Equipment Details'
+  _Equipment;
+
+  /* Approvals collection */
+  @EndUserText.label: 'Approvals'
+  _Approvals;
+}
